@@ -9,7 +9,7 @@ This project demonstrates clean event-driven architecture using Kafka Producers 
 
 | Component | Technology |
 |----------|------------|
-| Backend | Spring Boot 3 / 4 |
+| Backend | Spring Boot 4 |
 | Messaging | Apache Kafka |
 | Serialization | JSON (Jackson + Spring Kafka) |
 | Database | MySQL |
@@ -19,7 +19,7 @@ This project demonstrates clean event-driven architecture using Kafka Producers 
 ---
 
 ## 📂 Project Structure
-
+```
 osm-kafka-service/
 ├── src/
 │ ├── main/
@@ -32,6 +32,7 @@ osm-kafka-service/
 ├── .mvn/
 ├── .gitignore
 └── README.md
+```
 
 
 ---
@@ -41,23 +42,29 @@ osm-kafka-service/
 ### 🔐 Environment Variables (Recommended)
 
 Create a `.env` file or export env variables:
-
+```
 DB_URL=jdbc:mysql://localhost:xxxx/db?useSSL=false&serverTimezone=UTC
 DB_USER=root
 DB_PASSWORD=your-password
 KAFKA_BOOTSTRAP=localhost:yyyy
+```
 
 
 ## Running the Application
 #### 1. Start Kafka locally
+```
 brew services start kafka
 brew services start zookeeper
+```
 
 #### 2. Start the Spring Boot App
+```
 ./mvnw spring-boot:run
+```
 
 ## Test the API
 #### Create User
+```
 POST http://localhost:xxxx/User/create
 Content-Type: application/json
 
@@ -65,12 +72,14 @@ Content-Type: application/json
   "name": "Shubham",
   "email": "test@example.com"
 }
-
-✔ User saved to MySQL
-✔ Event published to Kafka
+```
+✔ User saved to MySQL  
+✔ Event published to Kafka  
 ✔ Consumer receives event
-
+<br><br>
+  
 #### Create Product
+```
 POST http://localhost:xxxx/product/create
 Content-Type: application/json
 
@@ -79,11 +88,13 @@ Content-Type: application/json
   "price": "150000",
   "stock": "3"
 }
-
+```
 ✔ Product saved to MySQL
+<br><br>
 
 
 #### Create Order
+```
 POST http://localhost:xxxx/User/create
 Content-Type: application/json
 
@@ -92,14 +103,16 @@ Content-Type: application/json
   "productId": "2",
   "quantity": "1"
 }
+```
 
-✔ Order saved to MySQL
-✔ Event published to Kafka
+✔ Order saved to MySQL  
+✔ Event published to Kafka  
 ✔ Consumer receives event
+<br><br>
 
 ## ⭐ Author
 
-#### Shubham Sangawat
+Shubham Sangawat
 
 
 
